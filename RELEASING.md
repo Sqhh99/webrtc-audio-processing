@@ -37,6 +37,11 @@ Pushing the tag triggers the release workflow, which builds binaries for all
 platforms and publishes a GitHub release. It can also be started by hand from
 the Actions tab (the "Release" workflow takes the tag name as input).
 
+To try out a release first, add a suffix to the tag, e.g. `m153.8010.0.0-rc.1`.
+The workflow does the same for these tags, but publishes the result as a
+pre-release, so the latest release stays the same. These tags can be on any
+branch.
+
 ## Release packages
 
 The release workflow runs the build workflow (`.github/workflows/build.yml`),
