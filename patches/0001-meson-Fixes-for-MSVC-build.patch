@@ -30,10 +30,10 @@ C:\Program Files (x86)\Windows Kits\10\include\10.0.22000.0\shared\ws2def.h(496)
  1 file changed, 1 insertion(+)
 
 diff --git a/webrtc/rtc_base/logging.cc b/webrtc/rtc_base/logging.cc
-index 00f49c9..d5de0a4 100644
+index fbee44b..b556629 100644
 --- a/webrtc/rtc_base/logging.cc
 +++ b/webrtc/rtc_base/logging.cc
-@@ -39,6 +39,7 @@
+@@ -54,6 +54,7 @@ constexpr LoggingSeverity kDefaultLoggingSeverity = LS_NONE;
  #if RTC_LOG_ENABLED()
  
  #if defined(WEBRTC_WIN)

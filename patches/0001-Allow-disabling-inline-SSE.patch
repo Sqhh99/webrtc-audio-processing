@@ -79,7 +79,7 @@ index c1eb5c6..cf4c9c7 100644
  endif
  
 diff --git a/webrtc/modules/audio_processing/aec3/adaptive_fir_filter.cc b/webrtc/modules/audio_processing/aec3/adaptive_fir_filter.cc
-index 142f786..9679594 100644
+index 5ed207e..d454ae1 100644
 --- a/webrtc/modules/audio_processing/aec3/adaptive_fir_filter.cc
 +++ b/webrtc/modules/audio_processing/aec3/adaptive_fir_filter.cc
 @@ -28,7 +28,7 @@
@@ -91,7 +91,7 @@ index 142f786..9679594 100644
  #include <emmintrin.h>
  #endif
  
-@@ -91,7 +91,7 @@ void ComputeFrequencyResponse_Neon(
+@@ -93,7 +93,7 @@ void ComputeFrequencyResponse_Neon(
  }
  #endif
  
@@ -100,7 +100,7 @@ index 142f786..9679594 100644
  // Computes and stores the frequency response of the filter.
  void ComputeFrequencyResponse_Sse2(
      size_t num_partitions,
-@@ -215,7 +215,7 @@ void AdaptPartitions_Neon(const RenderBuffer& render_buffer,
+@@ -218,7 +218,7 @@ void AdaptPartitions_Neon(const RenderBuffer& render_buffer,
  }
  #endif
  
@@ -109,7 +109,7 @@ index 142f786..9679594 100644
  // Adapts the filter partitions. (SSE2 variant)
  void AdaptPartitions_Sse2(const RenderBuffer& render_buffer,
                            const FftData& G,
-@@ -380,7 +380,7 @@ void ApplyFilter_Neon(const RenderBuffer& render_buffer,
+@@ -383,7 +383,7 @@ void ApplyFilter_Neon(const RenderBuffer& render_buffer,
  }
  #endif
  
@@ -118,7 +118,7 @@ index 142f786..9679594 100644
  // Produces the filter output (SSE2 variant).
  void ApplyFilter_Sse2(const RenderBuffer& render_buffer,
                        size_t num_partitions,
-@@ -558,9 +558,11 @@ void AdaptiveFirFilter::Filter(const RenderBuffer& render_buffer,
+@@ -561,9 +561,11 @@ void AdaptiveFirFilter::Filter(const RenderBuffer& render_buffer,
    RTC_DCHECK(S);
    switch (optimization_) {
  #if defined(WEBRTC_ARCH_X86_FAMILY)
@@ -130,7 +130,7 @@ index 142f786..9679594 100644
      case Aec3Optimization::kAvx2:
        ApplyFilter_Avx2(render_buffer, current_size_partitions_, H_, S);
        break;
-@@ -602,9 +604,11 @@ void AdaptiveFirFilter::ComputeFrequencyResponse(
+@@ -605,9 +607,11 @@ void AdaptiveFirFilter::ComputeFrequencyResponse(
  
    switch (optimization_) {
  #if defined(WEBRTC_ARCH_X86_FAMILY)
@@ -142,7 +142,7 @@ index 142f786..9679594 100644
      case Aec3Optimization::kAvx2:
        ComputeFrequencyResponse_Avx2(current_size_partitions_, H_, H2);
        break;
-@@ -627,9 +631,11 @@ void AdaptiveFirFilter::AdaptAndUpdateSize(const RenderBuffer& render_buffer,
+@@ -630,9 +634,11 @@ void AdaptiveFirFilter::AdaptAndUpdateSize(const RenderBuffer& render_buffer,
    // Adapt the filter.
    switch (optimization_) {
  #if defined(WEBRTC_ARCH_X86_FAMILY)
