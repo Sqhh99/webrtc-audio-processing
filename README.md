@@ -21,9 +21,9 @@ This repository is based on the
 project, which PulseAudio and PipeWire use. It keeps the same layout and build
 system, and adds:
 
-* newer upstream code: currently WebRTC M155 (WebRTC
-  [`5bd86a2f17`](https://webrtc.googlesource.com/src/+/5bd86a2f17a35dfc986b87d058f511e45805bd1d),
-  as used by Chromium 155.0.8059.39)
+* newer upstream code: currently WebRTC M159 (WebRTC
+  [`e4a7ca72d3`](https://webrtc.googlesource.com/src/+/e4a7ca72d35873b589b3b5cb85bb016c60b2534d),
+  as used by Chromium 159.0.8154.112)
 * the upstream unit tests, run in CI on Linux, macOS and Windows
 * prebuilt release packages for more platforms
 
@@ -69,8 +69,8 @@ package also contains the licenses of the code it includes.
 
 Releases are tagged after the upstream version they are built from, as
 `m<milestone>.<branch>.<branch position>.<build>`. For example,
-`m155.8059.4.0` is the first release built from the WebRTC M155 branch
-(`branch-heads/8059`), 4 commits after the branch point.
+`m159.8154.1.0` is the first release built from the WebRTC M159 branch
+(`branch-heads/8154`), 1 commit after the branch point.
 
 ## Using the library
 
