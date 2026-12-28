@@ -3,7 +3,9 @@ name: Release
 on:
   push:
     tags:
-      # m<milestone>.<branch>.<branch position>.<build>, e.g. m153.8010.0.0
+      # m<milestone>.<branch>.<branch position>.<build>, e.g. m153.8010.0.0.
+      # Tags with a suffix, e.g. m153.8010.0.0-rc.1, are published as
+      # pre-releases.
       - 'm[0-9]*.*'
   workflow_dispatch:
     inputs:
@@ -68,4 +70,4 @@ jobs:
             Headers are in `include/webrtc-audio-processing-3`, and abseil-cpp is linked in statically. When not using pkg-config, define `WEBRTC_POSIX` (or `WEBRTC_WIN` on Windows) when building against the headers. Each package contains the licenses of the code it includes.
           files: dist/*
           draft: false
-          prerelease: false
+          prerelease: ${{ contains(steps.tag.outputs.tag, '-') }}

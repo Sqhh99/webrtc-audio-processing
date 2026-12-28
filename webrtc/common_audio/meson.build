@@ -11,9 +11,7 @@ common_audio_sources = [
   'resampler/sinusoidal_linear_chirp_source.cc',
   'ring_buffer.c',
   'signal_processing/auto_corr_to_refl_coef.c',
-  'signal_processing/auto_correlation.c',
-  'signal_processing/complex_bit_reverse.c',
-  'signal_processing/complex_fft.c',
+  'signal_processing/auto_correlation.cc',
   'signal_processing/copy_set_operations.c',
   'signal_processing/cross_correlation.c',
   'signal_processing/division_operations.c',
@@ -39,7 +37,6 @@ common_audio_sources = [
   'signal_processing/spl_inl.c',
   'signal_processing/spl_sqrt.c',
   'signal_processing/splitting_filter.c',
-  'signal_processing/sqrt_of_one_minus_x_squared.c',
   'signal_processing/vector_operations.c',
   'signal_processing/vector_scaling_operations.c',
   'smoothing_filter.cc',
@@ -85,8 +82,6 @@ endif
 
 if have_mips
   common_audio_sources += [
-    'signal_processing/complex_bit_reverse_mips.c',
-    'signal_processing/complex_fft_mips.c',
     'signal_processing/cross_correlation_mips.c',
     'signal_processing/downsample_fast_mips.c',
     'signal_processing/filter_ar_fast_q12_mips.c',
@@ -100,7 +95,6 @@ endif
 
 if have_arm
   common_audio_sources += [
-    'signal_processing/complex_bit_reverse_arm.S',
     'third_party/spl_sqrt_floor/spl_sqrt_floor_arm.S',
   ]
 endif
@@ -124,7 +118,6 @@ endif
 
 if not have_arm
   common_audio_sources += [
-    'signal_processing/complex_bit_reverse.c',
     'signal_processing/filter_ar_fast_q12.c',
   ]
 endif

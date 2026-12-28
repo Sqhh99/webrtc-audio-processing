@@ -1,3 +1,27 @@
+Release 3.2
+-----------
+
+Bump to code from WebRTC M159 version (Chromium 159.0.8154.112, WebRTC
+e4a7ca72d35873b589b3b5cb85bb016c60b2534d, the head of branch-heads/8154).
+
+There are no incompatible API changes since 3.1. Changes include:
+
+  * BuiltinAudioProcessingBuilder has getters for the echo canceller configs
+  * AGC2: the experimental speech level estimator (behind the
+    WebRTC-Agc2SpeechLevelEstimatorExperimental field trial) also ignores
+    segments with only sporadic speech, and takes `offset` and `max_time_ms`
+    parameters
+  * AEC3: the WebRTC-Aec3HighPassFilterEchoReference and
+    WebRTC-Aec3EchoSaturationDetectionKillSwitch field trials are removed; use
+    `filter.high_pass_filter_echo_reference` and
+    `ep_strength.echo_can_saturate` in EchoCanceller3Config instead
+  * AEC3: the minimum and maximum of the time domain ERLE metric are now
+    tracked correctly
+  * Fixed point overflows in the signal processing functions are fixed
+  * The unused fixed point FFT is removed, including its ARM and MIPS assembly
+  * Patches to upstream refreshed
+
+
 Release 3.1
 -----------
 

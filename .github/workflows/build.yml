@@ -78,8 +78,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # Homebrew has no binary packages for Intel Macs anymore, and would build
+      # these and their dependencies from source
       - name: Install dependencies
-        run: brew install meson ninja
+        run: pip install meson ninja
 
       - name: Build and test
         run: python3 ci/build.py native --package ${{ matrix.package }} --tests ${{ matrix.options }}
